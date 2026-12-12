@@ -1,0 +1,398 @@
+/* ==========================================================
+   EVA-UI MODERN · DARK BLUE — SillyTavern theme
+   Based on the "modern" theme of EVA-UI by Soham Waychal
+   (MIT licensed): zinc surfaces, square corners, Geist type,
+   blue for live values (in place of amber), vermilion for alarm,
+   darker surfaces, Mincho kanji.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&display=swap');
+
+:root {
+  /* EVA-UI modern palette, darker; the --fx-yellow slots carry EVA-UI's blue */
+  --fx-ink: #030304;
+  --fx-white: #fafafa;
+  --fx-grey: #9f9fa9;
+  --fx-grey-mid: #71717b;
+  --fx-grey-dim: #1c1c1f;
+  --fx-yellow: #8f9bdc;
+  --fx-yellow-mid: #5a69c4;
+  --fx-yellow-dim: #1d2242;
+  --fx-red: #e0361c;
+  --fx-red-fill: #7e1f10;
+  --fx-blue-lit: #8f9bdc;
+  --fx-surface: #08080a;
+  --fx-card: #0d0d0f;
+  --fx-card-2: #1c1c1f;
+  --fx-line: rgba(255, 255, 255, 0.08);
+  --fx-line-2: rgba(255, 255, 255, 0.15);
+
+  --eva-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --eva-geist-mono: "Geist Mono", ui-monospace, monospace;
+  --eva-mincho: "Shippori Mincho B1", "Yu Mincho", serif;
+
+  --mainFontFamily: var(--eva-geist);
+  --monoFontFamily: var(--eva-geist-mono);
+}
+
+body {
+  font-family: var(--eva-geist);
+  background-color: var(--fx-ink);
+  accent-color: var(--fx-yellow);
+}
+
+/* film grain over everything (clicks pass through) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--fx-yellow);
+  color: var(--fx-ink);
+}
+
+/* ---------- Top bar ---------- */
+#top-bar {
+  background: var(--fx-ink) !important;
+  border-bottom: 1px solid var(--fx-line) !important;
+  box-shadow: none !important;
+}
+.drawer-icon {
+  color: var(--fx-grey);
+}
+.drawer-icon:hover {
+  color: var(--fx-white);
+}
+.drawer-icon.openIcon {
+  color: var(--fx-yellow);
+}
+
+/* ---------- Panels: square zinc cards, hairline edge ---------- */
+.drawer-content,
+#left-nav-panel,
+#right-nav-panel,
+.popup {
+  background-color: var(--fx-card) !important;
+  border: 1px solid var(--fx-line) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75) !important;
+}
+/* tracked uppercase labels */
+.drawer-content h3,
+.drawer-content h4,
+.popup h3,
+.inline-drawer-header,
+.inline-drawer-header b {
+  font-family: var(--eva-geist);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fx-white);
+}
+.drawer-content small,
+.range-block-title,
+.standoutHeader {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.inline-drawer-header {
+  border-bottom: 1px solid var(--fx-line);
+}
+.inline-drawer-content {
+  background: transparent;
+}
+
+/* ---------- Messages ---------- */
+.mes {
+  background-color: var(--fx-card) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 4px 6px 8px;
+  position: relative;
+}
+/* alert rail on the left: vermilion for the character, blue for you */
+.mes::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--fx-red);
+  pointer-events: none;
+}
+.mes[is_user="true"]::before {
+  background: var(--fx-yellow);
+}
+.mes[is_system="true"]::before {
+  background: var(--fx-grey-mid);
+}
+/* newest message: hatched rail, like the INTERNAL plate */
+.mes.last_mes::before {
+  width: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--fx-red) 0 1.5px,
+    transparent 1.5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--fx-red);
+}
+.mes.last_mes[is_user="true"]::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--fx-yellow) 0 1.5px,
+    transparent 1.5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--fx-yellow);
+}
+.mes.last_mes .mes_block {
+  padding-left: 6px;
+}
+
+/* faint kanji tag in the bottom-right corner */
+.mes::after {
+  content: "応答";
+  position: absolute;
+  left: 18px;
+  bottom: 6px;
+  font-family: var(--eva-mincho);
+  font-weight: 800;
+  font-size: 13px;
+  color: #2e2e34;
+  pointer-events: none;
+}
+.mes[is_user="true"]::after {
+  content: "入力";
+}
+.mes[is_system="true"]::after {
+  content: "通知";
+}
+
+.mes .ch_name {
+  border-bottom: 1px solid var(--fx-line);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.name_text {
+  font-family: var(--eva-geist);
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fx-red) !important;
+}
+.mes[is_user="true"] .name_text {
+  color: var(--fx-yellow) !important;
+}
+.timestamp,
+.mes_timer,
+.tokenCounterDisplay,
+.swipes-counter {
+  font-family: var(--eva-geist-mono) !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--fx-grey) !important;
+  letter-spacing: 0.02em;
+}
+.mesIDDisplay {
+  font-family: var(--eva-geist-mono) !important;
+  color: var(--fx-yellow-mid) !important;
+}
+.mes_text {
+  font-family: var(--eva-geist);
+  line-height: 1.6;
+}
+.mes_text code,
+.mes_text pre {
+  font-family: var(--eva-geist-mono);
+  background: var(--fx-ink) !important;
+  border: 1px solid var(--fx-line);
+  border-radius: 0;
+}
+.mes_text blockquote {
+  border-left: 2px solid var(--fx-yellow);
+  background: color-mix(in srgb, var(--fx-yellow) 6%, transparent);
+}
+.mes_text hr {
+  border-color: var(--fx-line);
+}
+.mes_buttons .mes_button,
+.extraMesButtons .mes_button,
+.swipe_left,
+.swipe_right {
+  color: var(--fx-grey) !important;
+}
+.mes_buttons .mes_button:hover,
+.swipe_left:hover,
+.swipe_right:hover {
+  color: var(--fx-yellow) !important;
+}
+
+/* square avatars, no frame */
+.avatar img,
+.mesAvatarWrapper .avatar img {
+  border-radius: 0 !important;
+  border: 1px solid var(--fx-line) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Chat input ---------- */
+#send_form {
+  background-color: var(--fx-card) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--fx-line-2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#send_textarea {
+  font-family: var(--eva-geist) !important;
+  background: transparent !important;
+  border: 0 !important;
+  caret-color: var(--fx-yellow);
+}
+#send_textarea::placeholder {
+  color: var(--fx-grey-mid);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+#leftSendForm > div,
+#rightSendForm > div,
+#options_button,
+#extensionsMenuButton {
+  color: var(--fx-grey) !important;
+}
+#send_but {
+  color: var(--fx-yellow) !important;
+}
+
+/* ---------- Buttons: 40px uppercase blocks ---------- */
+.menu_button {
+  background-color: var(--fx-card-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  color: var(--fx-white) !important;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+  transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+}
+.menu_button:hover {
+  border-color: var(--fx-line-2) !important;
+  background-color: #26262a !important;
+}
+/* "on" state = the primary block, in blue */
+.menu_button.toggleEnabled,
+.menu_button.active {
+  background-color: var(--fx-yellow) !important;
+  color: var(--fx-card) !important;
+}
+/* destructive = the EMERGENCY button */
+.redWarningBG,
+.menu_button.redWarningBG {
+  background-color: color-mix(in srgb, var(--fx-red) 20%, transparent) !important;
+  border-color: transparent !important;
+  color: var(--fx-red) !important;
+}
+
+/* ---------- Fields: a single underline ---------- */
+.text_pole,
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="password"],
+select {
+  background-color: var(--fx-surface) !important;
+  border: 1px solid transparent !important;
+  border-bottom-color: var(--fx-line-2) !important;
+  border-radius: 0 !important;
+  color: var(--fx-white) !important;
+  box-shadow: none !important;
+}
+.text_pole:focus,
+textarea:focus,
+input:focus,
+select:focus {
+  border-bottom-color: var(--fx-yellow) !important;
+  outline: none !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--fx-yellow);
+}
+input[type="checkbox"] {
+  border-radius: 0 !important;
+}
+input[type="range"] {
+  accent-color: var(--fx-yellow);
+}
+
+/* ---------- Character & group list ---------- */
+.character_select,
+.group_select,
+.bogus_folder_select {
+  border-radius: 0 !important;
+  border-left: 2px solid transparent;
+}
+.character_select:hover,
+.group_select:hover {
+  background-color: var(--fx-card-2) !important;
+}
+.character_select.is_fav,
+.group_select.is_fav {
+  border-left-color: var(--fx-yellow);
+}
+.tag {
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8em;
+}
+
+/* ---------- Toasts: overlay cards; errors read as EMERGENCY ---------- */
+#toast-container > .toast {
+  background-color: var(--fx-card) !important;
+  border: 1px solid var(--fx-line) !important;
+  border-left: 2px solid var(--fx-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75) !important;
+  opacity: 1 !important;
+  color: var(--fx-white);
+}
+#toast-container > .toast-error {
+  border-color: color-mix(in srgb, var(--fx-red) 32%, transparent) !important;
+  border-left-color: var(--fx-red) !important;
+  background-color: color-mix(in srgb, var(--fx-red-fill) 16%, var(--fx-card)) !important;
+}
+#toast-container > .toast-error .toast-title {
+  color: var(--fx-red);
+}
+#toast-container > .toast-success {
+  border-left-color: var(--fx-grey) !important;
+}
+.toast-title {
+  font-family: var(--eva-geist);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar-thumb {
+  background-color: var(--fx-card-2) !important;
+  border-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fx-grey-mid) !important;
+}
+* {
+  scrollbar-color: var(--fx-card-2) transparent;
+}
