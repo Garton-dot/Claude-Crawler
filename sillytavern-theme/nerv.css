@@ -1,0 +1,348 @@
+/* ==========================================================
+   NERV // MAGI INTERFACE  — SillyTavern theme
+   Evangelion-style terminal: black panels, NERV orange,
+   heavy serif headings, mono readouts, hazard stripes.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Barlow+Condensed:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --eva-orange: #ff7a00;
+  --eva-orange-hi: #ffa040;
+  --eva-orange-dim: rgba(255, 122, 0, 0.35);
+  --eva-orange-faint: rgba(255, 122, 0, 0.08);
+  --eva-red: #e8112d;
+  --eva-green: #3dff7d;
+  --eva-purple: #8a5cd6;
+  --eva-black: #060504;
+  --eva-panel: rgba(8, 6, 4, 0.94);
+  --eva-text: #f3e7d6;
+  --eva-cut: 14px;
+  --eva-title: "Shippori Mincho B1", "Times New Roman", serif;
+  --eva-sans: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --eva-mono: "Share Tech Mono", "Consolas", monospace;
+  --mainFontFamily: var(--eva-sans);
+  --monoFontFamily: var(--eva-mono);
+}
+
+body {
+  font-family: var(--eva-sans);
+  letter-spacing: 0.02em;
+  accent-color: var(--eva-orange);
+}
+
+/* CRT scanlines over everything (clicks pass through) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
+}
+
+/* ---------- Top bar ---------- */
+#top-bar {
+  background: var(--eva-black) !important;
+  border-bottom: 2px solid var(--eva-orange) !important;
+  box-shadow: 0 2px 14px rgba(255, 122, 0, 0.25);
+}
+.drawer-icon {
+  color: var(--eva-orange);
+  opacity: 0.85;
+}
+.drawer-icon:hover,
+.drawer-icon.openIcon {
+  color: var(--eva-orange-hi);
+  opacity: 1;
+  text-shadow: 0 0 8px var(--eva-orange);
+}
+
+/* ---------- Side panels & drawers ---------- */
+.drawer-content,
+#left-nav-panel,
+#right-nav-panel,
+.popup {
+  background-color: var(--eva-panel) !important;
+  border: 1px solid var(--eva-orange-dim) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px #000, 0 0 24px rgba(255, 122, 0, 0.12) !important;
+}
+.drawer-content h3,
+.drawer-content h4,
+.popup h3,
+.inline-drawer-header b,
+.inline-drawer-header {
+  font-family: var(--eva-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--eva-orange);
+}
+.inline-drawer-header {
+  border-bottom: 1px solid var(--eva-orange-dim);
+}
+h1, h2, h3 {
+  font-family: var(--eva-title);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Chat area: faint targeting grid ---------- */
+#chat {
+  background-image:
+    linear-gradient(rgba(255, 122, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 122, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Messages ---------- */
+.mes {
+  background-color: var(--eva-panel) !important;
+  border: 1px solid var(--eva-orange-dim) !important;
+  border-left: 4px solid var(--eva-orange) !important;
+  border-radius: 0 !important;
+  margin: 6px 4px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--eva-cut)), calc(100% - var(--eva-cut)) 100%, 0 100%);
+  position: relative;
+}
+/* little orange corner tab, top-right */
+.mes::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 10px solid var(--eva-orange);
+  border-left: 10px solid transparent;
+  pointer-events: none;
+}
+/* user = EVA-01 purple accent */
+.mes[is_user="true"] {
+  border-left-color: var(--eva-purple) !important;
+  border-color: rgba(138, 92, 214, 0.4) !important;
+  border-left-color: var(--eva-purple) !important;
+}
+.mes[is_user="true"]::before {
+  border-top-color: var(--eva-purple);
+}
+.mes[is_system="true"] {
+  border-left-color: var(--eva-green) !important;
+}
+.mes.last_mes {
+  box-shadow: inset 0 0 30px rgba(255, 122, 0, 0.07);
+}
+
+.mes .ch_name {
+  border-bottom: 1px solid var(--eva-orange-dim);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+.name_text {
+  font-family: var(--eva-title);
+  font-weight: 800;
+  font-size: 1.15em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eva-orange) !important;
+  text-shadow: 0 0 6px rgba(255, 122, 0, 0.35);
+}
+.mes[is_user="true"] .name_text {
+  color: #b994f0 !important;
+  text-shadow: 0 0 6px rgba(138, 92, 214, 0.4);
+}
+.timestamp,
+.mesIDDisplay,
+.mes_timer,
+.tokenCounterDisplay,
+.swipes-counter {
+  font-family: var(--eva-mono) !important;
+  color: var(--eva-green) !important;
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+}
+.mes_text {
+  font-family: var(--eva-sans);
+  font-size: 1.05em;
+  line-height: 1.5;
+}
+.mes_text code,
+.mes_text pre {
+  font-family: var(--eva-mono);
+  background: #000 !important;
+  border: 1px solid var(--eva-orange-dim);
+  border-radius: 0;
+  color: var(--eva-green);
+}
+.mes_text blockquote {
+  border-left: 3px solid var(--eva-red);
+  background: rgba(232, 17, 45, 0.06);
+}
+.mes_buttons .mes_button,
+.extraMesButtons .mes_button,
+.swipe_left,
+.swipe_right {
+  color: var(--eva-orange) !important;
+}
+
+/* Avatars: square, framed */
+.avatar img,
+.mesAvatarWrapper .avatar img {
+  border-radius: 0 !important;
+  border: 1px solid var(--eva-orange);
+  box-shadow: 0 0 8px rgba(255, 122, 0, 0.35);
+}
+
+/* ---------- Input bar with hazard stripe ---------- */
+#send_form {
+  position: relative;
+  background-color: var(--eva-black) !important;
+  border: 1px solid var(--eva-orange-dim) !important;
+  border-radius: 0 !important;
+}
+#send_form::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 5px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--eva-orange) 0 10px,
+    #000 10px 20px
+  );
+}
+#send_textarea {
+  font-family: var(--eva-mono) !important;
+  color: var(--eva-text);
+  caret-color: var(--eva-orange);
+}
+#send_textarea::placeholder {
+  color: rgba(255, 122, 0, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+#leftSendForm > div,
+#rightSendForm > div,
+#send_but,
+#options_button,
+#extensionsMenuButton {
+  color: var(--eva-orange) !important;
+}
+
+/* ---------- Buttons ---------- */
+.menu_button {
+  background-color: var(--eva-orange-faint) !important;
+  border: 1px solid var(--eva-orange) !important;
+  border-radius: 0 !important;
+  color: var(--eva-orange) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition: background-color 0.12s, color 0.12s;
+}
+.menu_button:hover {
+  background-color: var(--eva-orange) !important;
+  color: #000 !important;
+}
+.menu_button.toggleEnabled,
+.menu_button.active {
+  background-color: var(--eva-orange) !important;
+  color: #000 !important;
+}
+.redWarningBG,
+.menu_button.redWarningBG {
+  background-color: var(--eva-red) !important;
+  border-color: var(--eva-red) !important;
+  color: #fff !important;
+}
+
+/* ---------- Form fields ---------- */
+.text_pole,
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="search"],
+select {
+  background-color: #000 !important;
+  border: 1px solid var(--eva-orange-dim) !important;
+  border-radius: 0 !important;
+  color: var(--eva-text) !important;
+  font-family: var(--eva-mono);
+}
+.text_pole:focus,
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--eva-orange) !important;
+  box-shadow: 0 0 0 1px var(--eva-orange), 0 0 10px rgba(255, 122, 0, 0.3) !important;
+  outline: none;
+}
+input[type="checkbox"] {
+  border-radius: 0 !important;
+}
+input[type="range"] {
+  accent-color: var(--eva-orange);
+}
+
+/* ---------- Character list ---------- */
+.character_select,
+.group_select {
+  border-radius: 0 !important;
+  border-left: 2px solid transparent;
+}
+.character_select:hover,
+.group_select:hover,
+.character_select.is_fav {
+  border-left-color: var(--eva-orange);
+  background-color: var(--eva-orange-faint) !important;
+}
+.ch_name, .character_select .ch_name {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Toasts = alert banners ---------- */
+#toast-container > .toast {
+  background-color: #000 !important;
+  border: 1px solid var(--eva-orange) !important;
+  border-left: 6px solid var(--eva-orange) !important;
+  border-radius: 0 !important;
+  font-family: var(--eva-mono);
+  opacity: 0.97 !important;
+  box-shadow: 0 0 16px rgba(255, 122, 0, 0.3) !important;
+}
+#toast-container > .toast-error {
+  border-color: var(--eva-red) !important;
+  box-shadow: 0 0 18px rgba(232, 17, 45, 0.45) !important;
+}
+#toast-container > .toast-success {
+  border-color: var(--eva-green) !important;
+}
+.toast-title {
+  font-family: var(--eva-title);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar-thumb {
+  background-color: var(--eva-orange-dim) !important;
+  border-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--eva-orange) !important;
+}
+* {
+  scrollbar-color: var(--eva-orange-dim) transparent;
+}
+
+::selection {
+  background: var(--eva-orange);
+  color: #000;
+}
