@@ -395,3 +395,67 @@ input[type="range"] {
 * {
   scrollbar-color: var(--fx-card-2) transparent;
 }
+
+/* ---------- Phones & small screens: give the text room ---------- */
+@media screen and (max-width: 1000px) {
+  :root {
+    --avatar-base-width: 36px;
+    --avatar-base-height: 36px;
+  }
+  #chat {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .mes {
+    margin: 3px 0 5px;
+    padding: 8px 8px 8px 10px;
+  }
+  .mes.last_mes::before {
+    width: 5px;
+  }
+  .mes.last_mes .mes_block {
+    padding-left: 2px;
+  }
+  /* kanji tag would sit under the avatar and add height: hide it */
+  .mes::after {
+    display: none;
+  }
+  .mes .mesAvatarWrapper {
+    padding-right: 6px;
+  }
+  .mes .ch_name {
+    margin-bottom: 4px;
+  }
+  .name_text {
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
+  }
+  .timestamp {
+    font-size: 0.7em;
+  }
+  .mes_text {
+    line-height: 1.45;
+  }
+  .mes_text p {
+    margin-bottom: 0.6em;
+  }
+  /* the placeholder fits in plain case */
+  #send_textarea::placeholder {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1em;
+  }
+  /* long panel hints read better in plain case too */
+  .drawer-content small,
+  .range-block-title,
+  .standoutHeader {
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+  /* character list: tighter rows */
+  .character_select,
+  .group_select {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}
