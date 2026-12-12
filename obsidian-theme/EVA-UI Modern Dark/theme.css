@@ -1,0 +1,315 @@
+/* ==========================================================
+   EVA-UI MODERN · DARK BLUE — Obsidian theme
+   Port of the modern theme of EVA-UI by Soham Waychal (MIT):
+   near-black zinc surfaces, square corners, Geist type,
+   EVA blue for live values, vermilion for alarm, film grain.
+   Dark mode only: set Settings → Appearance → Base color scheme → Dark.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&display=swap');
+
+.theme-dark {
+  /* ---- EVA-UI palette ---- */
+  --eva-ink: #030304;
+  --eva-surface: #08080a;
+  --eva-card: #0d0d0f;
+  --eva-card-2: #1c1c1f;
+  --eva-white: #fafafa;
+  --eva-text: #d4d4d8;
+  --eva-grey: #9f9fa9;
+  --eva-grey-mid: #71717b;
+  --eva-blue: #8f9bdc;
+  --eva-blue-mid: #5a69c4;
+  --eva-blue-dim: #1d2242;
+  --eva-red: #e0361c;
+  --eva-red-fill: #7e1f10;
+  --eva-line: rgba(255, 255, 255, 0.08);
+  --eva-line-2: rgba(255, 255, 255, 0.15);
+
+  /* ---- accent (EVA blue #8f9bdc) ---- */
+  --accent-h: 230;
+  --accent-s: 53%;
+  --accent-l: 71%;
+
+  /* ---- base greys ---- */
+  --color-base-00: var(--eva-ink);
+  --color-base-05: #060607;
+  --color-base-10: var(--eva-surface);
+  --color-base-20: var(--eva-card);
+  --color-base-25: #141416;
+  --color-base-30: var(--eva-card-2);
+  --color-base-35: #26262a;
+  --color-base-40: #3f3f46;
+  --color-base-50: var(--eva-grey-mid);
+  --color-base-60: #8a8a94;
+  --color-base-70: var(--eva-grey);
+  --color-base-100: var(--eva-white);
+
+  --color-red: var(--eva-red);
+  --color-blue: var(--eva-blue);
+
+  /* ---- surfaces ---- */
+  --background-primary: var(--eva-card);
+  --background-primary-alt: var(--eva-surface);
+  --background-secondary: var(--eva-ink);
+  --background-secondary-alt: var(--eva-surface);
+  --background-modifier-border: var(--eva-line);
+  --background-modifier-border-hover: var(--eva-line-2);
+  --background-modifier-border-focus: var(--eva-blue);
+  --background-modifier-hover: rgba(255, 255, 255, 0.04);
+  --background-modifier-active-hover: rgba(143, 155, 220, 0.12);
+  --background-modifier-form-field: var(--eva-surface);
+  --background-modifier-error: var(--eva-red);
+  --divider-color: var(--eva-line);
+  --titlebar-background: var(--eva-ink);
+  --titlebar-background-focused: var(--eva-ink);
+  --tab-container-background: var(--eva-ink);
+  --ribbon-background: var(--eva-ink);
+  --ribbon-background-collapsed: var(--eva-ink);
+  --status-bar-background: var(--eva-ink);
+  --status-bar-border-color: var(--eva-line);
+
+  /* ---- text ---- */
+  --text-normal: var(--eva-text);
+  --text-muted: var(--eva-grey);
+  --text-faint: var(--eva-grey-mid);
+  --text-accent: var(--eva-blue);
+  --text-accent-hover: #b3bbe8;
+  --text-on-accent: #ffffff;
+  --text-error: var(--eva-red);
+  --text-selection: rgba(143, 155, 220, 0.3);
+  --text-highlight-bg: rgba(143, 155, 220, 0.22);
+  --interactive-accent: var(--eva-blue-mid);
+  --interactive-accent-hover: #6b79cf;
+  --interactive-normal: var(--eva-card-2);
+  --interactive-hover: #26262a;
+
+  --bold-color: var(--eva-white);
+  --italic-color: var(--eva-blue);
+  --link-color: var(--eva-blue);
+  --link-color-hover: #b3bbe8;
+  --link-external-color: var(--eva-blue);
+  --link-unresolved-color: var(--eva-grey);
+  --link-unresolved-decoration-color: var(--eva-line-2);
+
+  --hr-color: var(--eva-line);
+  --blockquote-border-color: var(--eva-blue);
+  --blockquote-border-thickness: 2px;
+  --blockquote-background-color: rgba(143, 155, 220, 0.05);
+  --code-background: var(--eva-surface);
+  --code-normal: var(--eva-text);
+  --checkbox-color: var(--eva-blue-mid);
+  --checkbox-color-hover: #6b79cf;
+  --checkbox-border-color: var(--eva-line-2);
+  --checkbox-radius: 0;
+  --list-marker-color: var(--eva-grey-mid);
+  --tag-color: var(--eva-red);
+  --tag-color-hover: #f0583f;
+  --tag-background: rgba(224, 54, 28, 0.12);
+  --tag-background-hover: rgba(224, 54, 28, 0.2);
+  --tag-border-width: 0;
+  --tag-radius: 0;
+
+  /* ---- headings ---- */
+  --h1-color: var(--eva-red);
+  --h2-color: var(--eva-white);
+  --h3-color: var(--eva-blue);
+  --h4-color: var(--eva-text);
+  --h5-color: var(--eva-grey);
+  --h6-color: var(--eva-grey-mid);
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h1-size: 1.9em;
+  --h2-size: 1.45em;
+  --h3-size: 1.2em;
+  --inline-title-color: var(--eva-red);
+  --inline-title-weight: 600;
+
+  /* ---- graph view ---- */
+  --graph-line: var(--eva-card-2);
+  --graph-node: var(--eva-grey);
+  --graph-node-unresolved: var(--eva-grey-mid);
+  --graph-node-focused: var(--eva-blue);
+  --graph-node-tag: var(--eva-red);
+  --graph-node-attachment: var(--eva-blue-mid);
+}
+
+body {
+  /* ---- type ---- */
+  --font-interface-theme: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-text-theme: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-monospace-theme: "Geist Mono", ui-monospace, monospace;
+
+  /* ---- square everything ---- */
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --button-radius: 0px;
+  --input-radius: 0px;
+  --callout-radius: 0px;
+  --embed-border-radius: 0px;
+  --modal-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --toggle-radius: 0px;
+  --toggle-thumb-radius: 0px;
+  --slider-thumb-radius: 0px;
+  --image-radius: 0px;
+}
+
+/* ---------- film grain (clicks pass through) ---------- */
+.theme-dark .app-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- headings: tracked uppercase, like EVA-UI card titles ---------- */
+.theme-dark :is(.markdown-rendered h1, .markdown-rendered h2, .HyperMD-header-1, .HyperMD-header-2, .inline-title) {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.theme-dark :is(.markdown-rendered h3, .HyperMD-header-3) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* H1 gets the hatched vermilion rail of the INTERNAL plate */
+.theme-dark .markdown-rendered h1 {
+  padding-left: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--eva-line);
+  background:
+    repeating-linear-gradient(-45deg, var(--eva-red) 0 1.5px, transparent 1.5px 6px)
+    left top / 7px 100% no-repeat;
+}
+.theme-dark .markdown-rendered h2 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--eva-line);
+}
+/* the note title wears a faint Mincho kanji tag */
+.theme-dark .inline-title::after {
+  content: "記録";
+  margin-left: 0.6em;
+  font-family: "Shippori Mincho B1", "Yu Mincho", serif;
+  font-weight: 800;
+  font-size: 0.45em;
+  letter-spacing: 0;
+  color: #2e2e34;
+  vertical-align: middle;
+}
+
+/* ---------- code ---------- */
+.theme-dark .markdown-rendered pre,
+.theme-dark .markdown-rendered code {
+  border: 1px solid var(--eva-line);
+}
+.theme-dark .markdown-rendered pre code {
+  border: 0;
+}
+
+/* ---------- tags: bare uppercase text on red glass ---------- */
+.theme-dark :is(a.tag, .cm-hashtag) {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+/* ---------- callouts: square, a 2px rail ---------- */
+.theme-dark .callout {
+  border-left: 2px solid rgb(var(--callout-color));
+  background-color: rgba(var(--callout-color), 0.06);
+}
+.theme-dark .callout-title {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85em;
+}
+.theme-dark .callout[data-callout="danger"],
+.theme-dark .callout[data-callout="error"],
+.theme-dark .callout[data-callout="warning"] {
+  --callout-color: 224, 54, 28;
+}
+.theme-dark .callout[data-callout="note"],
+.theme-dark .callout[data-callout="info"],
+.theme-dark .callout[data-callout="tip"] {
+  --callout-color: 143, 155, 220;
+}
+
+/* ---------- buttons: uppercase blocks ---------- */
+.theme-dark button:not(.clickable-icon) {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8em;
+  font-weight: 600;
+  box-shadow: none;
+}
+.theme-dark button.mod-warning {
+  background-color: rgba(224, 54, 28, 0.2);
+  color: var(--eva-red);
+}
+.theme-dark button.mod-warning:hover {
+  background-color: rgba(224, 54, 28, 0.3);
+}
+
+/* ---------- fields: a single underline ---------- */
+.theme-dark :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea, select, .dropdown) {
+  border: 1px solid transparent;
+  border-bottom-color: var(--eva-line-2);
+  box-shadow: none;
+}
+.theme-dark :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea):focus {
+  border-bottom-color: var(--eva-blue);
+  box-shadow: none;
+}
+
+/* ---------- sidebars: tracked section labels, blue active rail ---------- */
+.theme-dark .nav-folder-title-content,
+.theme-dark .workspace-tab-header-inner-title {
+  letter-spacing: 0.02em;
+}
+.theme-dark .tree-item-self.is-active,
+.theme-dark .nav-file-title.is-active {
+  background-color: rgba(143, 155, 220, 0.1);
+  color: var(--eva-white);
+  box-shadow: inset 2px 0 0 var(--eva-blue);
+}
+.theme-dark .workspace-tab-header.is-active {
+  box-shadow: inset 0 -1px 0 var(--eva-blue);
+}
+.theme-dark .status-bar {
+  font-family: var(--font-monospace);
+  border-radius: 0;
+}
+
+/* ---------- tables ---------- */
+.theme-dark .markdown-rendered th {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85em;
+  color: var(--eva-grey);
+}
+
+/* ---------- scrollbars ---------- */
+.theme-dark ::-webkit-scrollbar-thumb {
+  background-color: var(--eva-card-2);
+  border-radius: 0;
+}
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--eva-grey-mid);
+}
+
+/* ---------- phones: room for the text ---------- */
+.is-mobile.theme-dark .markdown-rendered h1 {
+  padding-left: 12px;
+  background-size: 5px 100%;
+}
+.is-mobile.theme-dark .inline-title::after {
+  display: none;
+}
